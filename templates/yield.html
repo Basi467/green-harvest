@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Yield Prediction</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f7f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            color: #2e7d32;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        form {
+            background: #ffffff;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        label {
+            font-weight: 500;
+            color: #333333;
+        }
+
+        input[type="number"] {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background-color: #2e7d32;
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #1b5e20;
+            transform: translateY(-2px);
+        }
+
+        .prediction {
+            margin-top: 25px;
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2e7d32;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2e7d32;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 450px) {
+            form {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>🌾 Crop Yield Prediction</h1>
+    <form method="POST">
+        <label>Fertilizer Amount:</label>
+        <input type="number" step="any" name="fert" required>
+
+        <label>Temperature:</label>
+        <input type="number" step="any" name="temp" required>
+
+        <label>Nitrogen (N):</label>
+        <input type="number" step="any" name="N" required>
+
+        <label>Phosphorus (P):</label>
+        <input type="number" step="any" name="P" required>
+
+        <label>Potassium (K):</label>
+        <input type="number" step="any" name="K" required>
+
+        <button type="submit">Predict Yield</button>
+    </form>
+
+    {% if prediction %}
+        <div class="prediction">
+            Predicted Yield: {{ prediction }} tons/hectare
+        </div>
+    {% endif %}
+
+    <a href="/">⬅ Back to Dashboard</a>
+</body>
+</html>
